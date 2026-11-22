@@ -1,4 +1,6 @@
-// RabbitMQ: contract/rabbitmq/schema/*.yaml -> DTOs, contract/rabbitmq/*.java -> topic/queue names
+// RabbitMQ: contract/rabbitmq/schema/*.yaml -> DTOs, contract/rabbitmq/asyncapi.yaml -> topic and message type names
+import pl.es8it.mas.contract.GenerateAsyncApiConstants
+
 plugins {
     id 'mas.contract'
     id 'org.jsonschema2pojo'
@@ -15,4 +17,13 @@ jsonSchema2Pojo {
     generateBuilders = false
 }
 
-sourceSets.main.java.srcDir('contract/rabbitmq')
+def generateAsyncApiConstants = tasks.register('generateAsyncApiConstants', GenerateAsyncApiConstants) {
+    spec = layout.projectDirectory.file('contract/rabbitmq/asyncapi.yaml')
+    outputDir = layout.buildDirectory.dir('generated/asyncapi')
+}
+
+sourceSets.main.java.srcDir(layout.buildDirectory.dir('generated/asyncapi'))
+
+tasks.named('compileJava') {
+    dependsOn generateAsyncApiConstants
+}

@@ -1,0 +1,39 @@
+asyncapi: 3.0.0
+
+info:
+  title: MAS Vehicle API
+  version: 1.0.0
+
+channels:
+  ignitionRequest:
+    address: vehicle.ignition.request
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: amq.topic
+          type: topic
+  ignitionResponse:
+    address: vehicle.ignition.response
+    messages:
+      ignition:
+        $ref: '#/components/messages/ignition'
+      error:
+        $ref: '#/components/messages/error'
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: amq.topic
+          type: topic
+
+components:
+  messages:
+    ignition:
+      name: VehicleIgnition
+      payload:
+        $ref: './schema/VehicleIgnitionDTO.yaml'
+    error:
+      name: VehicleError
+      payload:
+        $ref: './schema/VehicleErrorDTO.yaml'

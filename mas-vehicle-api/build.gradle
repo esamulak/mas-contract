@@ -5,3 +5,8 @@ plugins {
 jsonSchema2Pojo {
     targetPackage = 'pl.es8it.mas.contract.vehicle.dto'
 }
+
+tasks.named('generateAsyncApiConstants') {
+    packageName = 'pl.es8it.mas.contract.vehicle'
+    prefix = 'Vehicle'
+}
