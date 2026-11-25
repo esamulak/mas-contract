@@ -16,11 +16,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/IgnitionDTO'
+                $ref: '#/components/schemas/IgnitionResponseDTO'
 
 components:
   schemas:
-    IgnitionDTO:
-      $ref: './schema/IgnitionDTO.yaml'
+    IgnitionResponseDTO:
+      $ref: './schema/IgnitionResponseDTO.yaml'
     IgnitionStatusDTO:
       $ref: './schema/IgnitionStatusDTO.yaml'

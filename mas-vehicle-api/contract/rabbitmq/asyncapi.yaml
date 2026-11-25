@@ -32,8 +32,8 @@ components:
     ignition:
       name: VehicleIgnition
       payload:
-        $ref: './schema/VehicleIgnitionDTO.yaml'
+        $ref: './schema/VehicleIgnitionResponseDTO.yaml'
     error:
       name: VehicleError
       payload:
-        $ref: './schema/VehicleErrorDTO.yaml'
+        $ref: './schema/VehicleErrorResponseDTO.yaml'
