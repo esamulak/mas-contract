@@ -31,7 +31,7 @@ abstract class GenerateAsyncApiConstants extends DefaultTask {
         Map messages = asyncApi.components.messages
 
         def topics = [EXCHANGE: channels.values().first().bindings.amqp.exchange.name]
-        channels.each { id, channel -> topics[constantName(id)] = channel.address }
+        channels.each { id, channel -> topics[constantName(id)] = channel.address.replace('/', '.') }
 
         def messageTypes = [:]
         messages.each { id, message -> messageTypes[constantName(id)] = message.name }

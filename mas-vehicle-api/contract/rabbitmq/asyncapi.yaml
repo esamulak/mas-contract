@@ -6,21 +6,23 @@ info:
 
 channels:
   ignitionRequest:
-    address: vehicle.ignition.request
+    address: vehicle/ignition/request
     bindings:
+      mqtt: {}
       amqp:
         is: routingKey
         exchange:
           name: amq.topic
           type: topic
   ignitionResponse:
-    address: vehicle.ignition.response
+    address: vehicle/ignition/response
     messages:
       ignition:
         $ref: '#/components/messages/ignition'
       error:
         $ref: '#/components/messages/error'
     bindings:
+      mqtt: {}
       amqp:
         is: routingKey
         exchange:
@@ -31,9 +33,23 @@ components:
   messages:
     ignition:
       name: VehicleIgnition
+      headers:
+        type: object
+        required:
+          - type
+        properties:
+          type:
+            const: VehicleIgnition
       payload:
         $ref: './schema/VehicleIgnitionResponseDTO.yaml'
     error:
       name: VehicleError
+      headers:
+        type: object
+        required:
+          - type
+        properties:
+          type:
+            const: VehicleError
       payload:
         $ref: './schema/VehicleErrorResponseDTO.yaml'
