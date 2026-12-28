@@ -1,0 +1,33 @@
+// RabbitMQ: contract/rabbitmq/schema/*.yaml -> DTOs, contract/rabbitmq/asyncapi.yaml -> topic names
+import pl.es8it.mas.contract.GenerateAsyncApiConstants
+
+plugins {
+    id 'mas.contract'
+    id 'org.jsonschema2pojo'
+}
+
+jsonSchema2Pojo {
+    source = files('contract/rabbitmq/schema')
+    sourceType = 'yamlschema'
+    targetPackage = "${contractPackage}.dto".toString()
+    annotationStyle = 'jackson2'
+    includeJsr303Annotations = true
+    useJakartaValidation = true
+    includeAdditionalProperties = false
+    includeGeneratedAnnotation = false
+    generateBuilders = false
+}
+
+def generateAsyncApiConstants = tasks.register('generateAsyncApiConstants', GenerateAsyncApiConstants) {
+    spec = layout.projectDirectory.file('contract/rabbitmq/asyncapi.yaml')
+    packageName = contractPackage
+    prefix = contractName.capitalize()
+    outputDir = layout.buildDirectory.dir('generated/asyncapi')
+}
+
+// jsonschema2pojo rewrites srcDirs as plain files, so the task dependency has to be explicit
+sourceSets.main.java.srcDir(layout.buildDirectory.dir('generated/asyncapi'))
+
+tasks.named('compileJava') {
+    dependsOn generateAsyncApiConstants
+}

@@ -1,0 +1,26 @@
+openapi: 3.0.3
+
+info:
+  title: MAS Diagnostics API
+  version: 1.0.0
+
+paths:
+  /diagnostics/ignition:
+    get:
+      operationId: getIgnitionStatus
+      summary: Get ignition status
+
+      responses:
+        '200':
+          description: Ignition
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IgnitionResponseDTO'
+
+components:
+  schemas:
+    IgnitionResponseDTO:
+      $ref: './schema/IgnitionResponseDTO.yaml'
+    IgnitionStatusDTO:
+      $ref: './schema/IgnitionStatusDTO.yaml'
