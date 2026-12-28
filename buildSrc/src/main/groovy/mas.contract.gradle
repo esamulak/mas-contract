@@ -6,6 +6,9 @@ plugins {
 group = 'pl.es8it.mas.contract'
 version = '1.0.0'
 
+ext.contractName = name.replaceAll(/^mas-|-api$/, '')
+ext.contractPackage = "${group}.${contractName}".toString()
+
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)

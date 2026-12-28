@@ -26,18 +26,15 @@ abstract class GenerateAsyncApiConstants extends DefaultTask {
 
     @TaskAction
     void generate() {
+        outputDir.get().asFile.deleteDir()
+
         Map asyncApi = new Yaml().load(spec.get().asFile.text)
         Map channels = asyncApi.channels
-        Map messages = asyncApi.components.messages
 
-        def topics = [EXCHANGE: channels.values().first().bindings.amqp.exchange.name]
+        def topics = [EXCHANGE: asyncApi.components.channelBindings.topic.amqp.exchange.name]
         channels.each { id, channel -> topics[constantName(id)] = channel.address.replace('/', '.') }
 
-        def messageTypes = [:]
-        messages.each { id, message -> messageTypes[constantName(id)] = message.name }
-
         write("${prefix.get()}Topics", topics)
-        write("${prefix.get()}MessageTypes", messageTypes)
     }
 
     void write(String className, Map constants) {

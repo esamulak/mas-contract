@@ -12,6 +12,9 @@ openApiGenerate {
     inputSpec = layout.projectDirectory.file('contract/rest/openapi.yaml').asFile.path
     outputDir = layout.buildDirectory.dir('generated/openapi').get().asFile.path
     generatorName = 'spring'
+    cleanupOutput = true
+    apiPackage = contractPackage
+    modelPackage = "${contractPackage}.dto".toString()
     generateApiDocumentation = false
     generateModelDocumentation = false
     generateApiTests = false
@@ -25,15 +28,11 @@ openApiGenerate {
             useSpringBoot4            : 'true',
             skipDefaultInterface      : 'true',
             openApiNullable           : 'false',
-            useBeanValidation         : 'false',
+            useBeanValidation         : 'true',
             useSpringBuiltInValidation: 'true',
             documentationProvider     : 'none',
             annotationLibrary         : 'none'
     ]
 }
 
-sourceSets.main.java.srcDir(layout.buildDirectory.dir('generated/openapi/src/main/java'))
-
-tasks.named('compileJava') {
-    dependsOn tasks.named('openApiGenerate')
-}
+sourceSets.main.java.srcDir(tasks.named('openApiGenerate').map { layout.buildDirectory.dir('generated/openapi/src/main/java') })
