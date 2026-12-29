@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'pl.es8it.mas.contract'
-version = '1.0.0'
+version = '1.0.0-SNAPSHOT'
 
 ext.contractName = name.replaceAll(/^mas-|-api$/, '')
 ext.contractPackage = "${group}.${contractName}".toString()
@@ -29,6 +29,16 @@ publishing {
     publications {
         mavenJava(MavenPublication) {
             from components.java
+        }
+    }
+    repositories {
+        maven {
+            name = 'GitHubPackages'
+            url = 'https://maven.pkg.github.com/esamulak/mas-contract'
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
         }
     }
 }
